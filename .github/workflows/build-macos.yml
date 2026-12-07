@@ -1,0 +1,22 @@
+name: Crear ejecutable universal para Mac
+
+on:
+  workflow_dispatch:
+
+jobs:
+  compilar:
+    runs-on: macos-14
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Compilar para Intel y Apple Silicon
+        run: |
+          clang++ -std=c++11 -arch x86_64 -arch arm64 main.cpp -o vivero-mac
+
+      - name: Guardar ejecutable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vivero-Mac-Universal
+          path: vivero-mac
